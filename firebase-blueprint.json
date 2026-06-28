@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "Table": {
+      "title": "Table",
+      "description": "Represents a restaurant table in the dining area",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "activeSessionId": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "name"]
+    },
+    "TableSession": {
+      "title": "TableSession",
+      "description": "An active dining session associated with a table, completed when billed",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tableId": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "joinedDevices": {
+          "type": "array"
+        }
+      },
+      "required": ["id", "tableId", "code", "status"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "An order of food/beverages placed by a guest in a session",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "tableId": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "preparing", "cooked", "delivered"]
+        },
+        "deviceFingerprint": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "subtotal": {
+          "type": "number"
+        }
+      },
+      "required": ["id", "sessionId", "tableId", "items", "status", "deviceFingerprint"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A food or beverage item in the restaurant's digital menu",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "isAvailable": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "name", "price", "category", "isAvailable"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "A restaurant staff profile with credentials for system access",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "role", "pin"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "A generated sales invoice depicting totals, discounts, and GST applied date-wise",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tableId": {
+          "type": "string"
+        },
+        "tableName": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "sessionCode": {
+          "type": "string"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discountType": {
+          "type": "string"
+        },
+        "discountValue": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "gstEnabled": {
+          "type": "boolean"
+        },
+        "gstRate": {
+          "type": "number"
+        },
+        "gstAmount": {
+          "type": "number"
+        },
+        "gstNo": {
+          "type": "string"
+        },
+        "grandTotal": {
+          "type": "number"
+        },
+        "createdAtStr": {
+          "type": "string"
+        },
+        "dateStr": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array"
+        }
+      },
+      "required": ["id", "tableId", "tableName", "sessionId", "subtotal", "gstEnabled", "grandTotal", "createdAtStr", "dateStr"]
+    },
+    "BillingSettings": {
+      "title": "BillingSettings",
+      "description": "Global config options containing GSTIN number and default rate parameters",
+      "type": "object",
+      "properties": {
+        "gstNumber": {
+          "type": "string"
+        },
+        "defaultGstRate": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": ["gstNumber", "defaultGstRate"]
+    }
+  },
+  "firestore": {
+    "tables": {
+      "schema": "Table",
+      "description": "List of physical or virtual dining tables"
+    },
+    "sessions": {
+      "schema": "TableSession",
+      "description": "Active eating experiences bound to QR code sessions"
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Individual dining orders and their current service statuses"
+    },
+    "menu": {
+      "schema": "MenuItem",
+      "description": "Interactive restaurant menu catalog"
+    },
+    "staff": {
+      "schema": "Staff",
+      "description": "Secure record of restaurant staff members and pins"
+    },
+    "bills": {
+      "schema": "Bill",
+      "description": "Invoices registry recorded chronologically and categorized date-wise"
+    },
+    "settings": {
+      "schema": "BillingSettings",
+      "description": "Billing variables containing standard merchant GST details"
+    }
+  }
+}

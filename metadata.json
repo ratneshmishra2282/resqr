@@ -1,0 +1,10 @@
+{
+  "name": "QR Dine",
+  "description": "Clean, minimalist QR-based table ordering and live kitchen dashboard system.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

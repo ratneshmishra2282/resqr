@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default fallback: deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Tables rules
+    match /tables/{tableId} {
+      allow read: if true;
+      allow write: if true; // Staff/Admin can manage tables, and Guest can update activeSessionId
+    }
+
+    // Sessions rules
+    match /sessions/{sessionId} {
+      allow read: if true;
+      allow write: if true; // Standard creation / update of joined devices
+    }
+
+    // Orders rules
+    match /orders/{orderId} {
+      allow read: if true;
+      allow write: if true; // Creation and preparation status updates
+    }
+
+    // Menu rules
+    match /menu/{menuId} {
+      allow read: if true;
+      allow write: if true; // Menu content modifications
+    }
+
+    // Staff rules
+    match /staff/{staffId} {
+      allow read: if true;
+      allow write: if true; // Staff profile modifications
+    }
+
+    // Bills rules
+    match /bills/{billId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Settings rules
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

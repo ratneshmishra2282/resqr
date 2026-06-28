@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment files — NEVER commit these
+.env
+.env.local
+.env.production
+.env.*.local
+
+# WhatsApp session files — contain auth credentials, must be kept private
+sessions/
+
+# Temporary generated bill PDFs
+bills/
+
+# WhatsApp log
+wa.log
+*.log
+
+# Firebase sensitive config
+firebase-applet-config.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# TypeScript cache
+*.tsbuildinfo
